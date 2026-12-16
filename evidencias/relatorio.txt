@@ -1,0 +1,52 @@
+RELATÓRIO DE EVIDÊNCIAS — PROJETO DIO
+
+Projeto: Simulando um Ataque de Brute Force de Senhas com Medusa e Kali Linux
+
+1. AMBIENTE
+
+- Sistema: Kali Linux NetHunter Rootless
+- Dispositivo: Android
+- Arquitetura: ARM64
+- Ferramenta de auditoria: Medusa 2.3
+- Servidor FTP: pyftpdlib 2.2.0
+- Endereço do laboratório: 127.0.0.1
+- Porta FTP: 2121
+
+2. CONFIGURAÇÃO
+
+- Usuário de teste: ftp-lab
+- Diretório de arquivos: /home/ftp-lab/arquivos
+- Autenticação por senha habilitada.
+- Servidor limitado ao endereço local.
+
+3. TESTES REALIZADOS
+
+- Inicialização do servidor FTP: concluída.
+- Conexão TCP local: concluída.
+- Verificação do módulo FTP do Medusa: concluída.
+- Verificação da porta TCP 2121 com Netcat: concluída.
+- Serviço FTP acessível localmente em 127.0.0.1:2121.
+- Criação de lista de senhas de laboratório: concluída.
+- Teste de credencial incorreta: concluído.
+- Teste de credencial correta: concluído.
+- Execução do teste automatizado com Medusa 2.3: concluída.
+- Identificação de credencial válida no serviço FTP: confirmada.
+- Quantidade de senhas verificadas: 4.
+- Confirmação de autenticação pelo cliente FTP: concluída.
+
+4. LIMITAÇÕES
+   O ambiente foi adaptado para o Kali NetHunter Rootless, pois o servidor vsftpd apresentou incompatibilidade com o isolamento chroot nesse ambiente.
+- O Nmap apresentou erro ao determinar a rota para 127.0.0.1 no ambiente Rootless.
+- A conectividade TCP foi confirmada separadamente com Netcat.
+
+5. CONCLUSÃO
+
+Foi possível configurar um servidor FTP local e realizar uma auditoria automatizada de senhas utilizando o Medusa 2.3 no Kali Linux NetHunter Rootless.
+
+Durante o teste, foram verificadas quatro senhas, e a ferramenta identificou uma credencial válida para o usuário de laboratório "ftp-lab".
+
+O resultado foi confirmado por meio de uma autenticação manual bem-sucedida no serviço FTP.
+
+O projeto permitiu compreender, na prática, o funcionamento de ataques de força bruta, a importância de senhas fortes e os riscos de utilizar credenciais previsíveis.
+
+Todos os testes foram realizados em um ambiente local e controlado.
